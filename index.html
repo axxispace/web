@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Axxispace</title>
+<meta name="claude:search" content="Landing page of the game company Axxispace that is itself a browser minigame. The logo dodges left or right while a herd of hand-painted bugs predicts the visitor's next move. Always black, with white and acid green, punk brush look.">
+<meta name="description" content="Axxispace makes games. Mainstream is a bug.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" aria-hidden="true"></canvas>
+  <header id="brand">
+    <h1><img id="logo" src="img/logo.png" width="1160" height="780" alt="Axxispace" draggable="false"></h1>
+    <p class="slogan">Mainstream is a bug.</p>
+  </header>
+  <p id="taunt" role="status"></p>
+  <p id="line"><b id="big"></b><span id="small"></span></p>
+  <button class="key" id="left">Go left</button>
+  <button class="key" id="right">Go right</button>
+</main>
+<script src="js/game.js"></script>
+</body>
+</html>

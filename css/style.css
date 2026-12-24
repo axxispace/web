@@ -1,0 +1,38 @@
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2) format("woff2");font-weight:400;font-display:block}
+
+:root{color-scheme:dark;--green:#78ff00;--w:min(clamp(296px,22.6vw,1160px),80vw,62vh)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000}
+body{color:#fff;font:400 16px/1.2 Anton,Impact,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+
+#stage{position:relative;height:100vh;height:100svh;min-height:300px;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:crosshair}
+#game{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+
+#brand{position:absolute;z-index:2;left:50%;top:42.6%;width:var(--w);transform:translate(-50%,-50%);will-change:transform;pointer-events:none}
+#brand.under{z-index:0}
+#brand img{display:block;width:100%;height:auto}
+#brand h1{line-height:0}
+.slogan{margin-top:calc(var(--w)*.034);font-size:calc(var(--w)*.0885);line-height:1;letter-spacing:.022em;text-align:center;text-transform:uppercase;white-space:nowrap;color:var(--green)}
+.slogan,#taunt,#line{-webkit-text-stroke:.2em #000;paint-order:stroke fill}
+
+#taunt{position:absolute;z-index:3;left:50%;top:max(28px,7%,env(safe-area-inset-top));width:max-content;max-width:94vw;transform:translateX(-50%) rotate(-2deg);font-size:clamp(36px,min(8vw,11vh),120px);line-height:1.05;text-align:center;text-transform:uppercase;text-wrap:balance;pointer-events:none;visibility:hidden}
+#taunt.on{visibility:visible;animation:stamp .16s cubic-bezier(.2,1.6,.5,1)}
+#taunt.good{color:var(--green);rotate:3deg}
+.slogan{-webkit-text-stroke-width:.36em}
+@keyframes stamp{from{scale:1.5}}
+
+#line{position:absolute;z-index:3;left:16px;right:16px;bottom:max(clamp(16px,4vh,48px),env(safe-area-inset-bottom));text-align:center;text-wrap:balance;pointer-events:none;font-size:clamp(17px,1.5vw,30px)}
+#line b{font-weight:400;color:var(--green)}
+#line b.count{font-size:2.6em;line-height:1;vertical-align:-.12em;font-variant-numeric:tabular-nums}
+
+.key{position:absolute;z-index:3;top:50%;padding:8px;border:0;background:none;color:var(--green);font:inherit;font-size:24px;opacity:0;pointer-events:none}
+.key:focus-visible{opacity:1;outline:0;text-decoration:underline}
+#left{left:16px}
+#right{right:16px}
+
+@media(max-height:480px){
+  #brand{top:41%}
+  #taunt{top:12px;font-size:28px}
+  #line{bottom:8px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
